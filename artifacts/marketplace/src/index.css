@@ -346,12 +346,28 @@
 }
 
 /* ─── Product grid layout containment ────────────────────────────────────────
-   `contain: layout` tells the browser the grid's layout is self-contained so
-   it can skip layout recalculations outside this element when children change
-   (e.g. skeleton → real product cards). This improves scroll jank on mobile
-   because the browser doesn't have to re-paint the whole page on partial loads. */
+   `contain: layout style` tells the browser the grid's layout and CSS cascade
+   are self-contained so it can skip layout recalculations AND style resolution
+   outside this element when children change (e.g. skeleton → real product
+   cards). Adding `style` on top of `layout` gives an extra tier of isolation:
+   CSS custom-property changes inside the grid don't invalidate styles outside
+   it, reducing repaint scope during scroll. We intentionally leave `paint` out
+   because product cards use absolutely-positioned badges that must bleed past
+   the grid's bounds without being clipped. */
 .product-grid {
-  contain: layout;
+  contain: layout style;
+}
+
+/* ─── Content-visibility for below-fold page sections ───────────────────────
+   `content-visibility: auto` lets the browser skip rendering work for sections
+   that are fully out of the viewport. The `contain-intrinsic-block-size` hint
+   tells the browser a plausible height so the scrollbar remains accurate before
+   the section is rendered. Applied only to full-width sections that are
+   guaranteed below the fold (hero is excluded). This gives the biggest scroll
+   performance gain on the home page where 5 sections stack up to ~3000px. */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: 600px;
 }
 
 /* ─── Product card GPU promotion ─────────────────────────────────────────────

@@ -152,6 +152,11 @@ function CartScreen() {
               styles.listContent,
               { paddingBottom: checkoutBarHeight + insets.bottom },
             ]}
+            removeClippedSubviews={true}
+            initialNumToRender={8}
+            maxToRenderPerBatch={8}
+            updateCellsBatchingPeriod={16}
+            windowSize={10}
             renderItem={({ item }) => (
               <View
                 style={[

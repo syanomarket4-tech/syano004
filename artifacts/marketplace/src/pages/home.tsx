@@ -316,7 +316,7 @@ export default function Home() {
             <div className="max-w-2xl mx-auto text-center space-y-5">
 
               {/* Badge */}
-              <div className="inline-flex items-center gap-1.5 bg-primary/20 text-primary border border-primary/30 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm">
+              <div className="inline-flex items-center gap-1.5 bg-primary/20 text-primary border border-primary/30 px-3.5 py-1.5 rounded-full text-xs font-semibold">
                 <Zap className="h-3.5 w-3.5" />
                 {t("home.hero_badge")}
               </div>
@@ -388,7 +388,7 @@ export default function Home() {
             FEATURED PRODUCTS — المنتجات المميزة
         ════════════════════════════════════════════════════════ */}
         {(isLoadingProducts || featuredProducts.length > 0) && (
-          <section className="py-10 md:py-14 border-b">
+          <section className="py-10 md:py-14 border-b cv-section">
             <div className="container px-4">
               <SectionHeader
                 title={t("home.featured_title")}
@@ -408,7 +408,7 @@ export default function Home() {
         {/* ════════════════════════════════════════════════════════
             NEW ARRIVALS — الأحدث
         ════════════════════════════════════════════════════════ */}
-        <section className="py-10 md:py-14 border-b">
+        <section className="py-10 md:py-14 border-b cv-section">
           <div className="container px-4">
             <SectionHeader
               title={t("home.arrivals_title")}
@@ -430,7 +430,7 @@ export default function Home() {
             BEST SELLERS — الأكثر مبيعاً
         ════════════════════════════════════════════════════════ */}
         {(isLoadingBestSellers || bestSellers.length > 0) && (
-          <section className="py-10 md:py-14 border-b bg-muted/10">
+          <section className="py-10 md:py-14 border-b bg-muted/10 cv-section">
             <div className="container px-4">
               <div className="flex items-center justify-between mb-6 md:mb-8">
                 <div className="flex items-center gap-3">
@@ -461,7 +461,7 @@ export default function Home() {
         {/* ════════════════════════════════════════════════════════
             CATEGORIES — الفئات — large photo cards, max 5 per row
         ════════════════════════════════════════════════════════ */}
-        <section className="py-10 md:py-16 border-b bg-muted/10">
+        <section className="py-10 md:py-16 border-b bg-muted/10 cv-section">
           <div className="container px-4">
             <SectionHeader
               title={t("home.categories_title")}
@@ -480,7 +480,7 @@ export default function Home() {
                     href={`/products?category=${encodeURIComponent(cat.slug)}`}
                   >
                     {/* Card — taller aspect ratio for prominence */}
-                    <div className="relative group overflow-hidden rounded-2xl border border-border/50 hover:border-primary/50 cursor-pointer aspect-[4/3] shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 active:scale-[0.97]">
+                    <div className="relative group overflow-hidden rounded-2xl border border-border/50 hover:border-primary/50 cursor-pointer aspect-[4/3] shadow-sm hover:shadow-md transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 active:scale-[0.97]">
 
                       {/* Photo background */}
                       {img ? (
@@ -503,11 +503,11 @@ export default function Home() {
                       )}
 
                       {/* Gradient overlay — heavy at bottom, lighter at top */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/0 group-hover:from-black/70 transition-all duration-300" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/0 group-hover:from-black/70 transition-[background] duration-200" />
 
                       {/* Top-right icon badge */}
                       <div className="absolute top-2.5 end-2.5 z-10">
-                        <div className={`h-7 w-7 sm:h-8 sm:w-8 rounded-full ${cat.iconBg} flex items-center justify-center shrink-0 shadow-md ring-1 ring-white/25 backdrop-blur-sm`}>
+                        <div className={`h-7 w-7 sm:h-8 sm:w-8 rounded-full ${cat.iconBg} flex items-center justify-center shrink-0 shadow-md ring-1 ring-white/25`}>
                           <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${cat.iconColor}`} />
                         </div>
                       </div>

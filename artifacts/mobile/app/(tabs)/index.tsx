@@ -110,6 +110,7 @@ function CustomerShop() {
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.categoryScroll}
+        decelerationRate="fast"
       >
         <Pressable
           style={({ pressed }) => [

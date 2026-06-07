@@ -71,6 +71,7 @@ export default function OrdersScreen() {
           showsHorizontalScrollIndicator={false}
           keyExtractor={(item) => item}
           contentContainerStyle={styles.filterScroll}
+          decelerationRate="fast"
           renderItem={({ item }) => (
             <Pressable
               style={({ pressed }) => [
@@ -120,6 +121,11 @@ export default function OrdersScreen() {
             styles.list,
             { paddingBottom: tabBarHeight },
           ]}
+          removeClippedSubviews={true}
+          initialNumToRender={6}
+          maxToRenderPerBatch={8}
+          updateCellsBatchingPeriod={16}
+          windowSize={10}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}

@@ -149,6 +149,11 @@ function ChatView({
         data={msgs ?? []}
         keyExtractor={(m) => String(m.id)}
         contentContainerStyle={styles.msgList}
+        removeClippedSubviews={true}
+        initialNumToRender={20}
+        maxToRenderPerBatch={20}
+        updateCellsBatchingPeriod={16}
+        windowSize={21}
         renderItem={({ item: m }) => {
           const mine = m.senderId === userId;
           return (
@@ -262,6 +267,11 @@ export default function MessagesScreen() {
           data={convs}
           keyExtractor={(c) => String(c.id)}
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: tabBarHeight + 8, gap: 8 }}
+          removeClippedSubviews={true}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          updateCellsBatchingPeriod={16}
+          windowSize={10}
           renderItem={({ item: c }) => (
             <ConvItem
               conv={c}
